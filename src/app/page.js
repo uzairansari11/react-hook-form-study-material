@@ -1,65 +1,212 @@
-import Image from "next/image";
+import Link from "next/link"
+import { PageWrapper } from "@/components/layout/PageWrapper"
+import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import { Separator } from "@/components/ui/separator"
+import {
+  BookOpen,
+  Code2,
+  Layers,
+  Zap,
+  Shield,
+  Database,
+  ArrowRight,
+  Star,
+  CheckCircle2,
+} from "lucide-react"
 
-export default function Home() {
+const FEATURES = [
+  {
+    icon: Code2,
+    title: "17+ Custom RHF Components",
+    description:
+      "Input, Select, Checkbox, Switch, DatePicker, DateRangePicker, Combobox, MultiSelect, Slider, TagInput, OTP, Rating, ColorPicker, FileUpload.",
+  },
+  {
+    icon: Shield,
+    title: "Zod Schema Validation",
+    description:
+      "Every form has full Zod schemas. Learn refinements, cross-field validation, custom error maps, and coerce.",
+  },
+  {
+    icon: Layers,
+    title: "Multi-Step Form",
+    description:
+      "5-step complex form with per-step validation, step navigation, completion tracking, and localStorage persistence.",
+  },
+  {
+    icon: Database,
+    title: "localStorage Persistence",
+    description:
+      "Custom useFormPersist hook auto-saves to localStorage with TTL expiry so users never lose progress.",
+  },
+  {
+    icon: Zap,
+    title: "Advanced RHF Features",
+    description:
+      "useFieldArray, useWatch, setValue, getValues, setError, conditional fields, dependent validation.",
+  },
+  {
+    icon: BookOpen,
+    title: "Full Tutorial Guide",
+    description:
+      "Comprehensive theory + code for every concept. Perfect for learning or reference.",
+  },
+]
+
+const FORM_DEMOS = [
+  {
+    href: "/forms/basic",
+    title: "Basic Forms",
+    badge: "Beginner",
+    badgeVariant: "secondary",
+    description: "Contact, login, registration forms. Covers validation modes, error display, reset.",
+    concepts: ["useForm", "zodResolver", "handleSubmit", "validation modes"],
+  },
+  {
+    href: "/forms/advanced",
+    title: "Advanced Features",
+    badge: "Intermediate",
+    badgeVariant: "default",
+    description: "Dynamic arrays, live field watchers, programmatic control, conditional fields.",
+    concepts: ["useFieldArray", "useWatch", "setValue", "conditional rendering"],
+  },
+  {
+    href: "/forms/profile",
+    title: "Profile Form",
+    badge: "All Inputs",
+    badgeVariant: "outline",
+    description: "Every input type in one form. Uses every custom RHF component we built.",
+    concepts: ["DatePicker", "MultiSelect", "FileUpload", "Slider", "ColorPicker"],
+  },
+  {
+    href: "/forms/settings",
+    title: "Settings Form",
+    badge: "UX Patterns",
+    badgeVariant: "secondary",
+    description: "Notifications, privacy, appearance settings. Grouped switches and toggles.",
+    concepts: ["Switch groups", "nested fields", "auto-save"],
+  },
+  {
+    href: "/forms/multistep",
+    title: "Multi-Step Form",
+    badge: "Complex",
+    badgeVariant: "destructive",
+    description: "5-step job application. Per-step validation, browser storage, step navigation.",
+    concepts: ["Step management", "localStorage", "accumulated state", "resume"],
+  },
+]
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <PageWrapper>
+      {/* Hero */}
+      <div className="mb-12 space-y-4">
+        <Badge variant="outline" className="text-xs">
+          Production-Grade Architecture
+        </Badge>
+        <h1 className="text-4xl font-bold tracking-tight">
+          React Hook Form
+          <br />
+          <span className="text-primary">Complete Tutorial</span>
+        </h1>
+        <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
+          A comprehensive playground covering every React Hook Form concept — from basic validation to
+          complex multi-step forms with localStorage persistence. Built with Next.js, shadcn/ui,
+          and Zod.
+        </p>
+        <div className="flex flex-wrap gap-3 pt-2">
+          <Button asChild size="lg" className="gap-2">
+            <Link href="/tutorial">
+              <BookOpen className="h-4 w-4" />
+              Read Tutorial
+            </Link>
+          </Button>
+          <Button asChild variant="outline" size="lg" className="gap-2">
+            <Link href="/forms/basic">
+              Start with Basics
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Button>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </div>
+
+      <Separator className="my-8" />
+
+      {/* Features grid */}
+      <div className="mb-12">
+        <h2 className="text-xl font-semibold mb-6">What&apos;s Covered</h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURES.map((feature) => {
+            const Icon = feature.icon
+            return (
+              <div
+                key={feature.title}
+                className="rounded-xl border bg-card p-5 space-y-3 hover:shadow-md transition-shadow"
+              >
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10">
+                  <Icon className="h-5 w-5 text-primary" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-sm">{feature.title}</h3>
+                  <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
+                    {feature.description}
+                  </p>
+                </div>
+              </div>
+            )
+          })}
         </div>
-      </main>
-    </div>
-  );
+      </div>
+
+      <Separator className="my-8" />
+
+      {/* Form demos */}
+      <div>
+        <h2 className="text-xl font-semibold mb-6">Form Demos</h2>
+        <div className="space-y-3">
+          {FORM_DEMOS.map((demo) => (
+            <Link
+              key={demo.href}
+              href={demo.href}
+              className="group flex items-start gap-4 rounded-xl border bg-card p-5 hover:border-primary/50 hover:shadow-sm transition-all"
+            >
+              <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="font-semibold">{demo.title}</span>
+                  <Badge variant={demo.badgeVariant} className="text-xs">
+                    {demo.badge}
+                  </Badge>
+                </div>
+                <p className="text-sm text-muted-foreground mt-1">{demo.description}</p>
+                <div className="flex flex-wrap gap-1.5 mt-2">
+                  {demo.concepts.map((c) => (
+                    <code
+                      key={c}
+                      className="text-xs bg-muted px-1.5 py-0.5 rounded font-mono"
+                    >
+                      {c}
+                    </code>
+                  ))}
+                </div>
+              </div>
+              <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0 mt-1 transition-transform group-hover:translate-x-1" />
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-12 rounded-xl bg-primary/5 border border-primary/20 p-6 text-center space-y-3">
+        <Star className="h-8 w-8 text-primary mx-auto" />
+        <h3 className="font-semibold">Ready to learn?</h3>
+        <p className="text-sm text-muted-foreground">
+          Start with the Tutorial Guide to understand the theory, then explore the form demos.
+        </p>
+        <Button asChild>
+          <Link href="/tutorial">Open Tutorial Guide</Link>
+        </Button>
+      </div>
+    </PageWrapper>
+  )
 }
